@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { problems } from "@/lib/content";
 import Reveal from "./Reveal";
-import { Section, SectionHeading, textLink } from "./ui";
+import { linkArrow, Section, SectionHeading, textLink } from "./ui";
 
 const icons: Record<(typeof problems)[number]["icon"], React.ReactNode> = {
   ledger: <path d="M5 3h11l3 3v15H5zM9 8h6M9 12h6M9 16h3" />,
@@ -17,15 +17,16 @@ export default function Problems() {
       </Reveal>
       <div className="mt-10 grid gap-5 md:grid-cols-3">
         {problems.map((p, i) => (
-          <Reveal key={p.title} delay={i * 0.05}>
-            <article className="flex h-full flex-col rounded-xl border border-line bg-surface p-6 shadow-[0_6px_20px_-14px_rgba(13,27,42,0.35)]">
+          <Reveal key={p.title} delay={i * 0.06} className="h-full">
+            <article className="flex h-full flex-col rounded-xl border border-line bg-surface p-6 transition-colors duration-200 hover:border-navy/40">
               <svg viewBox="0 0 24 24" className="h-9 w-9 text-teal-ink" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                 {icons[p.icon]}
               </svg>
               <h3 className="mt-4 font-display text-xl font-semibold text-navy">&ldquo;{p.title}&rdquo;</h3>
               <p className="mt-2">{p.body}</p>
-              <Link href={p.href} className={`${textLink} mt-auto pt-3`}>
-                {p.link}&nbsp;→
+              <Link href={p.href} transitionTypes={["nav-forward"]} className={`${textLink} mt-auto pt-3`}>
+                {p.link}
+                <span aria-hidden="true" className={linkArrow}>→</span>
               </Link>
             </article>
           </Reveal>

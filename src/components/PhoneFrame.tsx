@@ -19,7 +19,7 @@ export default function PhoneFrame({
   preload?: boolean;
 }) {
   return (
-    <div className={`overflow-hidden rounded-[1.75rem] border-[6px] border-navy bg-navy shadow-[0_20px_45px_-20px_rgba(13,27,42,0.55)] ${className}`}>
+    <div className={`overflow-hidden rounded-[1.75rem] border-[6px] border-navy bg-navy ${className}`}>
       <Image src={src} alt={alt} width={width} height={height} sizes={sizes} preload={preload} className="block h-auto w-full rounded-[1.3rem]" />
     </div>
   );

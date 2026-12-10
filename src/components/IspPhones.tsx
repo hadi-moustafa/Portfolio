@@ -31,7 +31,7 @@ export default function IspPhones({ preload = false }: { preload?: boolean }) {
           sizes="(min-width: 1024px) 170px, 30vw"
         />
       </div>
-      <div className="absolute -bottom-6 left-1/2 z-20 w-max -translate-x-1/2 rounded-xl border border-line bg-surface px-4 py-3 shadow-[0_14px_30px_-12px_rgba(13,27,42,0.35)] lg:left-auto lg:right-0 lg:translate-x-0">
+      <div className="absolute -bottom-6 left-1/2 z-20 w-max -translate-x-1/2 rounded-xl border border-line bg-surface px-4 py-3 lg:left-auto lg:right-0 lg:translate-x-0">
         <p className="font-display text-base font-bold text-navy tabular-nums">236 subscribers · 71% settled</p>
         <p className="text-sm text-charcoal">of this month&apos;s billing, ISP.NET dashboard</p>
       </div>

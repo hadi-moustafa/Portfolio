@@ -2,7 +2,7 @@
 
 /* se.hadi brand — light only. See CLAUDE.md for contrast rules:
    raw teal/coral are for fills, borders, icons and large text only;
-   small text uses the -ink variants. */
+   small text uses the -ink variants. Flat colour: no gradients, no shadows. */
 :root {
   --navy: #0d1b2a;
   --teal: #00c2cb;
@@ -15,6 +15,13 @@
   --surface: #ffffff;
   --line: rgba(13, 27, 42, 0.12);
   --dot: rgba(13, 27, 42, 0.07);
+
+  /* Motion: one vocabulary for the whole site. */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --dur-press: 120ms;
+  --dur-fast: 200ms;
+  --dur-base: 420ms;
 }
 
 @theme inline {
@@ -30,19 +37,30 @@
   --color-line: var(--line);
   --font-sans: var(--font-inter);
   --font-display: var(--font-poppins);
+  --ease-out-soft: var(--ease-out);
+  --ease-spring: var(--ease-spring);
 }
 
 html {
   scroll-behavior: smooth;
   /* anchor targets land below the sticky nav */
-  scroll-padding-top: 5rem;
+  scroll-padding-top: 4.5rem;
+  -webkit-tap-highlight-color: transparent;
 }
 
 body {
   background-color: var(--offwhite);
+  color: var(--charcoal);
+}
+
+/* The signature dot grid: 1px navy dots at 7%, 24px apart. */
+.dot-grid {
   background-image: radial-gradient(var(--dot) 1px, transparent 1px);
   background-size: 24px 24px;
-  color: var(--charcoal);
+}
+.dot-grid-dark {
+  background-image: radial-gradient(rgba(245, 245, 240, 0.08) 1px, transparent 1px);
+  background-size: 24px 24px;
 }
 
 :focus-visible {
@@ -50,8 +68,14 @@ body {
   outline-offset: 3px;
   border-radius: 4px;
 }
+.on-dark :focus-visible {
+  outline-color: var(--teal);
+}
+.on-coral :focus-visible {
+  outline-color: var(--navy);
+}
 
-/* Section label, e.g. "SELECTED WORK" */
+/* Section label, e.g. "01 — BUILD" */
 .eyebrow {
   font-family: var(--font-poppins);
   font-weight: 600;
@@ -61,14 +85,60 @@ body {
   color: var(--teal-ink);
 }
 
+/* ───────── Touch feedback ─────────
+   Every tappable thing gets a quick press-in and a springy release. */
+.press {
+  transition:
+    transform var(--dur-fast) var(--ease-spring),
+    background-color var(--dur-fast) var(--ease-out),
+    border-color var(--dur-fast) var(--ease-out),
+    color var(--dur-fast) var(--ease-out);
+}
+.press:active {
+  transform: scale(0.96);
+  transition-duration: var(--dur-press);
+  transition-timing-function: var(--ease-out);
+}
+@media (hover: hover) {
+  .lift:hover {
+    transform: translateY(-3px);
+  }
+  .lift:active {
+    transform: translateY(-1px) scale(0.98);
+  }
+}
+
+/* The teal slash in the wordmark wiggles when its link is hovered or tapped. */
+@keyframes wiggle {
+  0%,
+  100% {
+    transform: rotate(0);
+  }
+  25% {
+    transform: rotate(-14deg);
+  }
+  60% {
+    transform: rotate(10deg);
+  }
+}
+.slash {
+  display: inline-block;
+  transform-origin: 50% 80%;
+}
+a:hover .slash,
+a:active .slash,
+.slash[data-wiggle="true"] {
+  animation: wiggle 0.5s var(--ease-out);
+}
+
 /* Scroll reveal (see Reveal.tsx). Only hidden when JS is running, so
    content is always visible in view-source / no-JS / crawlers. */
 .js .reveal {
   opacity: 0;
-  transform: translateY(16px);
+  transform: translateY(20px);
   transition:
-    opacity 0.6s ease-out,
-    transform 0.6s ease-out;
+    opacity 0.7s var(--ease-out),
+    transform 0.7s var(--ease-out);
 }
 .js .reveal[data-visible="true"] {
   opacity: 1;
@@ -79,9 +149,166 @@ body {
   0%,
   100% {
     opacity: 1;
+    transform: scale(1);
   }
   50% {
-    opacity: 0.35;
+    opacity: 0.45;
+    transform: scale(0.8);
+  }
+}
+
+/* Hand-drawn teal underline under a highlighted headline word. */
+@keyframes draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+.scribble path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: draw 0.9s var(--ease-out) forwards;
+}
+
+/* ───────── Carousels (see Carousel.tsx) ───────── */
+.snap-row {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: min(78%, 20rem);
+  gap: 1rem;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: 1rem;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+.snap-row::-webkit-scrollbar {
+  display: none;
+}
+.snap-row > * {
+  scroll-snap-align: start;
+}
+@media (min-width: 640px) {
+  .snap-row {
+    grid-auto-columns: min(46%, 20rem);
+    scroll-padding-inline: 1.5rem;
+  }
+}
+
+/* ───────── Mobile menu sheet (see SiteNav.tsx) ───────── */
+.sheet {
+  clip-path: circle(0% at calc(100% - 2.25rem) 2rem);
+  visibility: hidden;
+  transition:
+    clip-path 0.5s var(--ease-out),
+    visibility 0s linear 0.5s;
+}
+.sheet[data-open="true"] {
+  clip-path: circle(150% at calc(100% - 2.25rem) 2rem);
+  visibility: visible;
+  transition:
+    clip-path 0.55s var(--ease-out),
+    visibility 0s;
+}
+.sheet .sheet-item {
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity 0.3s var(--ease-out),
+    transform 0.3s var(--ease-out);
+}
+.sheet[data-open="true"] .sheet-item {
+  opacity: 1;
+  transform: none;
+  transition-duration: 0.5s;
+  transition-delay: calc(0.12s + var(--i, 0) * 0.05s);
+}
+
+/* ───────── Page transitions (React <ViewTransition>, Next experimental.viewTransition) ───────── */
+::view-transition-group(site-header) {
+  animation: none;
+  z-index: 100;
+}
+::view-transition-old(site-header) {
+  display: none;
+}
+::view-transition-new(site-header) {
+  animation: none;
+}
+
+::view-transition-old(.page-fade) {
+  animation: 160ms var(--ease-out) both vt-fade reverse;
+}
+::view-transition-new(.page-fade) {
+  animation:
+    260ms var(--ease-out) 80ms both vt-fade,
+    360ms var(--ease-out) both vt-rise;
+}
+
+::view-transition-old(.nav-forward) {
+  --slide-offset: -48px;
+  animation:
+    150ms ease-in both vt-fade reverse,
+    380ms var(--ease-out) both vt-slide reverse;
+}
+::view-transition-new(.nav-forward) {
+  --slide-offset: 48px;
+  animation:
+    220ms var(--ease-out) 120ms both vt-fade,
+    380ms var(--ease-out) both vt-slide;
+}
+::view-transition-old(.nav-back) {
+  --slide-offset: 48px;
+  animation:
+    150ms ease-in both vt-fade reverse,
+    380ms var(--ease-out) both vt-slide reverse;
+}
+::view-transition-new(.nav-back) {
+  --slide-offset: -48px;
+  animation:
+    220ms var(--ease-out) 120ms both vt-fade,
+    380ms var(--ease-out) both vt-slide;
+}
+
+/* A work card grows into its case study. */
+::view-transition-group(.morph) {
+  animation-duration: 420ms;
+  animation-timing-function: var(--ease-out);
+}
+::view-transition-image-pair(.morph) {
+  animation-name: vt-via-blur;
+}
+
+@keyframes vt-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes vt-rise {
+  from {
+    transform: translateY(12px);
+  }
+  to {
+    transform: none;
+  }
+}
+@keyframes vt-slide {
+  from {
+    translate: var(--slide-offset);
+  }
+  to {
+    translate: 0;
+  }
+}
+@keyframes vt-via-blur {
+  30% {
+    filter: blur(3px);
   }
 }
 
@@ -94,18 +321,32 @@ body {
     transform: none;
     transition: none;
   }
+  .press,
+  .press:active,
+  .lift:hover,
+  .lift:active {
+    transform: none !important;
+  }
+  .sheet,
+  .sheet[data-open="true"],
+  .sheet .sheet-item {
+    transition-duration: 0s !important;
+    transition-delay: 0s !important;
+  }
+  .scribble path {
+    stroke-dashoffset: 0;
+  }
   *,
   *::before,
   *::after {
     animation: none !important;
   }
-}
-
-/* Work grid filter (see WorkFilter.tsx): hide cards outside the active category. */
-#work-grid[data-filter="systems"] .work-card:not([data-cats~="systems"]),
-#work-grid[data-filter="websites"] .work-card:not([data-cats~="websites"]),
-#work-grid[data-filter="marketing"] .work-card:not([data-cats~="marketing"]) {
-  display: none;
+  ::view-transition-old(*),
+  ::view-transition-new(*),
+  ::view-transition-group(*) {
+    animation-duration: 0s !important;
+    animation-delay: 0s !important;
+  }
 }
 
 /* Arabic (/ar): letter-spacing breaks Arabic letter joining; give the script more line height. */
@@ -115,4 +356,24 @@ body {
 [lang="ar"] .eyebrow {
   letter-spacing: 0;
   font-size: 0.85rem;
+}
+
+/* FAQ accordions open and close smoothly where the browser supports it. */
+:root {
+  interpolate-size: allow-keywords;
+}
+details::details-content {
+  block-size: 0;
+  overflow: hidden;
+  transition:
+    block-size 0.35s var(--ease-out),
+    content-visibility 0.35s allow-discrete;
+}
+details[open]::details-content {
+  block-size: auto;
+}
+@media (prefers-reduced-motion: reduce) {
+  details::details-content {
+    transition: none;
+  }
 }

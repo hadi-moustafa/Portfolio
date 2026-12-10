@@ -32,6 +32,10 @@ const nextConfig: NextConfig = {
   productionBrowserSourceMaps: false,
   // Don't advertise the framework in response headers.
   poweredByHeader: false,
+  // Native page transitions through React's <ViewTransition> (see PageTransition.tsx).
+  experimental: {
+    viewTransition: true,
+  },
   async redirects() {
     return [
       // Temporarily pulled until it has real photos and a full case study.

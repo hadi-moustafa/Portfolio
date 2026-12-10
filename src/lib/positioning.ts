@@ -4,10 +4,9 @@ import { ph } from "./placeholder";
  * Positioning: the single source of truth for who the site is for and what it sells.
  * Change the niche here and the hero, metadata, OG image and JSON-LD follow.
  *
- * Hero headline options (pick one by setting `headline` below):
- *   1. "Stop chasing payments on Excel and paper."
- *   2. "Billing and collections software for local ISPs and subscription businesses."
- *   3. "Websites and systems that bring you customers, built, run and marketed by one person."  ← chosen 2026-10-11
+ * Hero headline: since the 2026-12-10 redesign the H1 is the tagline itself
+ * ("I build it. I market it. I fix it. I grow it.", set line by line in Hero.tsx).
+ * `headline` is the plain-sentence version of the offer, used for descriptions.
  */
 export const positioning = {
   /** Primary offer. ISP.NET is the proof. */
@@ -17,9 +16,7 @@ export const positioning = {
   /** Secondary offer; other services are add-ons. */
   secondaryOffer: "Website + marketing launch for small businesses",
 
-  /** `highlight` must appear verbatim in `headline`; it renders in teal. */
   headline: "Websites and systems that bring you customers, built, run and marketed by one person.",
-  highlight: "bring you customers",
   subheadline:
     "For local internet providers, subscription businesses and small businesses in Lebanon: billing systems that get you paid on time, and websites and ads that turn attention into customers.",
 
@@ -35,6 +32,6 @@ export const positioning = {
 
   credibility: "Hadi Moustafa, software engineer and digital marketer, Lebanon",
 
-  /** Footer + OG brand line (no longer the hero headline). */
+  /** Hero H1, footer and OG brand line. */
   tagline: "I build it. I market it. I fix it. I grow it.",
 } as const;

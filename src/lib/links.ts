@@ -1,11 +1,25 @@
 // Contact details and nav links, kept apart from content.ts so client
 // components can import them without pulling content placeholders into JS.
 
+/** The four chapters of the home page, in tagline order. */
+export const pillarLinks = [
+  { href: "/#build", label: "Build", hint: "Websites & systems" },
+  { href: "/#market", label: "Market", hint: "Ads that bring messages" },
+  { href: "/#fix", label: "Fix", hint: "Support & maintenance" },
+  { href: "/#grow", label: "Grow", hint: "Social media" },
+] as const;
+
 export const navLinks = [
-  { href: "/#work", label: "Work" },
-  { href: "/#services", label: "Services" },
-  { href: "/#about", label: "About" },
+  ...pillarLinks.map(({ href, label }) => ({ href, label })),
+  { href: "/about", label: "About" },
   { href: "/#contact", label: "Contact" },
+] as const;
+
+/** /ar keeps its own single-page sections. */
+export const arNavLinks = [
+  { href: "/ar#services", label: "الخدمات" },
+  { href: "/ar#process", label: "طريقة العمل" },
+  { href: "/ar#contact", label: "تواصل" },
 ] as const;
 
 /** Shown next to every CTA. Only promise what you can keep. */

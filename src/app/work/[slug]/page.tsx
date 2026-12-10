@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { ViewTransition } from "react";
 import { notFound } from "next/navigation";
 import { caseStudies } from "@/lib/content";
 import { absoluteUrl, SITE_URL } from "@/lib/site";
@@ -70,9 +71,12 @@ export default async function CaseStudyPage(props: PageProps<"/work/[slug]">) {
           inLanguage: "en",
         }}
       />
-      <article>
-        <Body />
-      </article>
+      {/* Same name as the home-page card, so the card grows into this page. */}
+      <ViewTransition name={`work-${p.slug}`} share="morph">
+        <article>
+          <Body />
+        </article>
+      </ViewTransition>
 
       <div className="max-w-3xl">
         <CtaBox title={entry.cta} body={entry.ctaBody} />
@@ -82,7 +86,12 @@ export default async function CaseStudyPage(props: PageProps<"/work/[slug]">) {
         <h2 className="eyebrow mb-4">More case studies</h2>
         <div className="grid gap-4 sm:grid-cols-2">
           {others.map((o) => (
-            <Link key={o.slug} href={`/work/${o.slug}`} className="rounded-xl border border-line bg-surface p-5 transition-colors duration-200 hover:border-teal-ink">
+            <Link
+              key={o.slug}
+              href={`/work/${o.slug}`}
+              transitionTypes={["nav-forward"]}
+              className="press lift rounded-xl border border-line bg-surface p-5 hover:border-teal-ink"
+            >
               <div className="font-display font-semibold text-navy">{o.title}</div>
               <div className="mt-1 line-clamp-2 text-[0.95rem]">{o.description}</div>
             </Link>

@@ -13,6 +13,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   });
   return [
     page("/", 1),
+    page("/about", 0.6),
     ...services.map((s) => page(`/services/${s.slug}`, s.slug === "billing-system" ? 0.95 : 0.85)),
     ...caseStudies.filter((c) => !c.placeholder).map((c) => page(`/work/${c.slug}`, 0.8)),
     page("/engineering", 0.5),

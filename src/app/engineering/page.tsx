@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { engineeringProjects } from "@/lib/content";
 import PageShell from "@/components/PageShell";
-import { GitHubButton } from "@/components/Work";
+import GitHubButton from "@/components/GitHubButton";
 import { textLink } from "@/components/ui";
 
 export const metadata: Metadata = {
@@ -27,7 +27,7 @@ export default function EngineeringPage() {
       </p>
       <div className="mt-10 grid gap-5">
         {engineeringProjects.map((p) => (
-          <article key={p.slug} className="rounded-xl border border-line bg-surface p-6 shadow-[0_6px_20px_-14px_rgba(13,27,42,0.35)]">
+          <article key={p.slug} className="rounded-xl border border-line bg-surface p-6">
             <h2 className="font-display text-2xl font-bold text-navy">{p.title}</h2>
             <p className="mt-3">{p.description}</p>
             <div className="mt-4 flex items-center justify-between gap-4">

@@ -1,6 +1,6 @@
 import Image from "next/image";
 import { ph } from "@/lib/placeholder";
-import { GitHubButton } from "../Work";
+import GitHubButton from "../GitHubButton";
 import Zoomable from "../Zoomable";
 import { Ph, T, textLink } from "../ui";
 

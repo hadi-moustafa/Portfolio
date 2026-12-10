@@ -2,12 +2,12 @@ import type { ReactNode } from "react";
 import { SHOW_PLACEHOLDERS, txt } from "@/lib/placeholder";
 import { contact } from "@/lib/links";
 import { positioning } from "@/lib/positioning";
-import { btnPrimary } from "@/lib/styles";
+import { btnNavy, btnPrimary } from "@/lib/styles";
 import WhatsAppIcon from "./WhatsAppIcon";
 
 export { WhatsAppIcon };
 
-export { btnPrimary, btnSecondary, btnSecondaryOnDark, textLink } from "@/lib/styles";
+export { btnNavy, btnPrimary, btnSecondary, btnSecondaryOnDark, card, linkArrow, textLink } from "@/lib/styles";
 
 /**
  * Every homepage section uses this: one container width, one left edge,
@@ -47,10 +47,10 @@ export function SectionHeading({
   return (
     <div className="max-w-3xl">
       <p className={`eyebrow mb-3 ${onDark ? "!text-teal" : ""}`}>{eyebrow}</p>
-      <h2 id={`${id}-title`} className={`font-display text-3xl font-bold sm:text-4xl ${onDark ? "text-offwhite" : "text-navy"}`}>
+      <h2 id={`${id}-title`} className={`font-display text-[2rem] leading-[1.1] font-bold tracking-tight sm:text-5xl ${onDark ? "text-offwhite" : "text-navy"}`}>
         {title}
       </h2>
-      {intro && <p className={`mt-3 text-lg ${onDark ? "text-offwhite/85" : ""}`}>{intro}</p>}
+      {intro && <p className={`mt-4 max-w-2xl text-lg ${onDark ? "text-offwhite/85" : ""}`}>{intro}</p>}
     </div>
   );
 }
@@ -86,9 +86,18 @@ export function Ph({ children, block = false }: { children: ReactNode; block?: b
 }
 
 /** Primary call to action: WhatsApp with the prefilled message. */
-export function WhatsAppButton({ label = positioning.primaryCta, className = "" }: { label?: string; className?: string }) {
+export function WhatsAppButton({
+  label = positioning.primaryCta,
+  className = "",
+  navy = false,
+}: {
+  label?: string;
+  className?: string;
+  /** Navy version for coral backgrounds. */
+  navy?: boolean;
+}) {
   return (
-    <a href={contact.whatsappChat} className={`${btnPrimary} ${className}`} data-track="whatsapp">
+    <a href={contact.whatsappChat} className={`${navy ? btnNavy : btnPrimary} ${className}`} data-track="whatsapp">
       <WhatsAppIcon />
       {label}
     </a>

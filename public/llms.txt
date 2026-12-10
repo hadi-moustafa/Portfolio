@@ -29,7 +29,8 @@
 
 ## Pages
 
-- [Home](https://hadimoustafa.dev/): problems, work, services, process, about, FAQ and contact form
+- [Home](https://hadimoustafa.dev/): the tagline "I build it. I market it. I fix it. I grow it." as four chapters (build, market, fix, grow), each with its services and case studies; packages, process, FAQ and contact form
+- [About](https://hadimoustafa.dev/about): who Hadi is, background, timeline and résumé
 - [Privacy policy](https://hadimoustafa.dev/privacy)
 
 ## Contact

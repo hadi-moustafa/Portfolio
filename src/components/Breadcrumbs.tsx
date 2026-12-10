@@ -10,7 +10,7 @@ export default function Breadcrumbs({ items }: { items: Crumb[] }) {
   return (
     <>
       <JsonLd data={breadcrumbJsonLd(trail)} />
-      <nav aria-label="Breadcrumb" className="mb-8 text-sm text-muted">
+      <nav aria-label="Breadcrumb" className="mb-6 text-sm text-muted">
         <ol className="flex flex-wrap items-center gap-1.5">
           {trail.map((c, i) => (
             <li key={c.path} className="flex items-center gap-1.5">
@@ -20,7 +20,11 @@ export default function Breadcrumbs({ items }: { items: Crumb[] }) {
                   {c.name}
                 </span>
               ) : (
-                <Link href={c.path} className="inline-flex min-h-11 items-center underline-offset-4 hover:text-teal-ink hover:underline">
+                <Link
+                  href={c.path}
+                  transitionTypes={["nav-back"]}
+                  className="press inline-flex min-h-11 items-center underline-offset-4 hover:text-teal-ink hover:underline"
+                >
                   {c.name}
                 </Link>
               )}

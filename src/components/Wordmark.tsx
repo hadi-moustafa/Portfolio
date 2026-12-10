@@ -13,7 +13,7 @@ export default function Wordmark({
         light ? "text-offwhite" : "text-navy"
       } ${className}`}
     >
-      se.hadi<span className="text-teal">/</span>
+      se.hadi<span className="slash text-teal">/</span>
     </span>
   );
 }

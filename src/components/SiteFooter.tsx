@@ -1,21 +1,24 @@
 import Link from "next/link";
 import { caseStudies, contact, services } from "@/lib/content";
-import { positioning } from "@/lib/positioning";
 import Wordmark from "./Wordmark";
 
-const link = "inline-flex min-h-11 items-center text-offwhite/85 transition-colors duration-200 hover:text-teal";
+const link = "press inline-flex min-h-11 items-center text-offwhite/85 hover:text-teal";
 
 /** Site-wide footer (navy band). */
 export default function SiteFooter() {
   return (
-    <footer className="bg-navy pb-32 text-offwhite sm:pb-10" dir="ltr" lang="en">
+    <footer className="on-dark dot-grid-dark bg-navy pb-32 text-offwhite sm:pb-10" dir="ltr" lang="en">
       <div className="mx-auto max-w-6xl px-4 pt-14 sm:px-6">
         <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
           <div>
             <Link href="/" aria-label="se.hadi — home" className="inline-flex min-h-11 items-center text-2xl">
               <Wordmark light />
             </Link>
-            <p className="mt-3 text-sm text-offwhite/80">{positioning.tagline}</p>
+            <p className="mt-4 font-display text-lg leading-snug font-semibold">
+              I build it. I <span className="text-teal">market it.</span>
+              <br />
+              I fix it. I <span className="text-teal">grow it.</span>
+            </p>
           </div>
 
           <nav aria-label="Services">
@@ -49,7 +52,7 @@ export default function SiteFooter() {
                 </Link>
               </li>
               <li>
-                <Link href="/#about" className={link}>
+                <Link href="/about" className={link}>
                   About
                 </Link>
               </li>

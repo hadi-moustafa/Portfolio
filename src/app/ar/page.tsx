@@ -18,7 +18,7 @@ export const metadata: Metadata = {
   openGraph: { locale: "ar_LB", url: "/ar" },
 };
 
-const card = "flex h-full flex-col rounded-xl border border-line bg-surface p-6 shadow-[0_6px_20px_-14px_rgba(13,27,42,0.35)]";
+const card = "flex h-full flex-col rounded-xl border border-line bg-surface p-6";
 
 export default function ArabicHome() {
   return (

@@ -5,6 +5,26 @@ import { contact } from "./links";
 
 
 
+/* ───────────────────────── About / behind the scenes ─────────────────────────
+   Hadi updates these. ph() entries are dev-only slots: in production anything
+   still a placeholder is dropped, and an empty block isn't rendered at all. */
+
+/** "Currently": what I'm building, posting and learning right now. */
+export const currently: { label: "Building" | "Posting" | "Learning"; text: string }[] = [
+  { label: "Building", text: ph("what you're building right now") },
+  { label: "Posting", text: ph("what you're posting about on Instagram") },
+  { label: "Learning", text: ph("what you're learning") },
+];
+
+/** Short, true facts about me (tools I love, life outside work). */
+export const aboutFacts: string[] = [ph("fun fact 1"), ph("fun fact 2"), ph("fun fact 3")];
+
+/**
+ * Latest Instagram posts, exported as images into public/images/instagram/
+ * (no live Instagram API). Newest first. Empty = the block is hidden.
+ */
+export const instagramPosts: { src: string; w: number; h: number; alt: string; href: string }[] = [];
+
 /** Max 3 items; education is a single line below it (details in the résumé). */
 export const timeline = [
   { date: "FEB 2026 — PRESENT", role: "Freelance software engineer & digital marketer", org: "se.hadi, Lebanon" },
@@ -33,6 +53,8 @@ export type CaseStudy = {
   description: string;
   /** 16:9 thumbnail. */
   image: { src: string; alt: string };
+  /** Portrait cover for the swipeable chapter carousels (4:5 frame, cropped from the top). */
+  cover: { src: string; w: number; h: number; alt: string; fit?: "contain" };
   /** Max 2, plain language. */
   stats: { value: string; label: string }[];
   /** Max 3, client-friendly (no jargon). */
@@ -61,6 +83,7 @@ export const caseStudies: CaseStudy[] = [
       src: "/images/isp/card.webp",
       alt: "Three phone screens from the ISP.NET app: the subscriber list with Pay buttons, the monthly dashboard and the WhatsApp message editor",
     },
+    cover: { src: "/images/isp/dashboard.webp", w: 825, h: 1216, alt: "ISP.NET dashboard: 5,875 billed this month, 71% settled, 166 paid and 70 not paid yet" },
     stats: [
       { value: "236", label: "subscribers managed" },
       { value: "71%", label: "of this month's billing settled" },
@@ -82,6 +105,7 @@ export const caseStudies: CaseStudy[] = [
       src: "/images/zack/desktop-hero.webp",
       alt: "The Zack Production website home page on desktop: a full-width photo with the studio name and a contact button",
     },
+    cover: { src: "/images/zack/mobile-hero.webp", w: 780, h: 1688, alt: "The Zack Production website home page on a phone" },
     stats: [
       { value: "3 weeks", label: "from start to launch" },
     ],
@@ -103,6 +127,7 @@ export const caseStudies: CaseStudy[] = [
       src: "/images/africa-client/card.webp",
       alt: "Results: 821 new customer conversations",
     },
+    cover: { src: "/images/africa-client/cover.webp", w: 1080, h: 1350, alt: "Results: 821 new customer conversations for $66.31 in total ad spend. Two campaigns, one client." },
     stats: [
       { value: "821", label: "customer conversations" },
       { value: "$0.06", label: "per conversation, best campaign" },
@@ -123,6 +148,7 @@ export const caseStudies: CaseStudy[] = [
       src: "/images/melhem-auto/card.webp",
       alt: "Pennies per result. How two small Instagram boosts put a retail brand in front of tens of thousands of people.",
     },
+    cover: { src: "/images/melhem-auto/cover.webp", w: 1080, h: 1350, alt: "Case study, retail: Pennies per result. How two small Instagram boosts put a retail brand in front of tens of thousands of people." },
     stats: [
       { value: "5,090", label: "post engagements" },
       { value: "2,904", label: "profile visits, under 2 cents each" },
@@ -144,6 +170,7 @@ export const caseStudies: CaseStudy[] = [
       src: "/images/hadi-tech-store/card.webp",
       alt: "Campaign results: 98 Instagram profile visits from a single ad campaign, 9,659 people reached, 10,241 impressions, $6.83 spent",
     },
+    cover: { src: "/images/hadi-tech-store/results-post.webp", w: 1080, h: 1350, alt: "Results summary: 98 Instagram profile visits from a single ad campaign, 9,659 people reached, 10,241 impressions, $6.83 total spent" },
     stats: [
       { value: "98", label: "Instagram profile visits" },
       { value: "$0.07", label: "per profile visit" },
@@ -165,6 +192,7 @@ export const caseStudies: CaseStudy[] = [
       src: "/images/marketing/card.webp",
       alt: "TikTok and Meta Ads Manager results: $68.35 spent, 88,701 impressions, 218 profile visits at $0.13 and 6,092 engagements at $0.01",
     },
+    cover: { src: "/images/marketing/card.webp", w: 1600, h: 900, fit: "contain", alt: "TikTok and Meta Ads Manager results: $68.35 spent, 88,701 impressions, 218 profile visits at $0.13 and 6,092 engagements at $0.01" },
     stats: [
       { value: "218", label: "profile visits at $0.13 each" },
       { value: "6,092", label: "engagements at about $0.01 each" },
@@ -186,6 +214,7 @@ export const caseStudies: CaseStudy[] = [
       src: "/images/reach-milestone/card.webp",
       alt: "Milestone: we reached 192,377 people",
     },
+    cover: { src: "/images/reach-milestone/milestone.webp", w: 1080, h: 1350, alt: "Milestone: we reached 192,377 people in the last 15 days, with 248,309 impressions. Source: Meta Insights." },
     stats: [
       { value: "192,377", label: "people reached" },
       { value: "248,309", label: "impressions" },
@@ -206,6 +235,7 @@ export const caseStudies: CaseStudy[] = [
       src: "/images/monday-ritual/card.webp",
       alt: "Carousel cover: I plan my week in 5 minutes. Every Monday I sit down with Claude and turn a messy week into a clear plan.",
     },
+    cover: { src: "/images/monday-ritual/cover.webp", w: 1080, h: 1350, alt: "Monday ritual: I plan my week in 5 minutes. Every Monday I sit down with Claude and turn a messy week into a clear plan." },
     stats: [],
     tags: ["Instagram content", "Carousel design", "Comment-to-DM"],
     metaDescription:
@@ -236,6 +266,65 @@ export const engineeringProjects = [
       "M2C, a municipality management platform built as a university graduation project: resident records, requests and workflows on Next.js and PostgreSQL.",
   },
 ] as const;
+
+/* ───────────────────────── Home chapters ─────────────────────────
+   The tagline, one chapter per beat, styled like the Instagram post pillars:
+   build = navy, market = coral, fix = off-white + dot grid, grow = white cards. */
+
+export type ChapterId = "build" | "market" | "fix" | "grow";
+
+export const chapters: {
+  id: ChapterId;
+  label: string;
+  title: string;
+  /** The dictionary-card signature from the brand kit. */
+  word: string;
+  phonetic: string;
+  definition: string;
+  services: ServiceSlug[];
+  work: string[];
+}[] = [
+  {
+    id: "build",
+    label: "Build",
+    title: "I build it.",
+    word: "engineer",
+    phonetic: "/ˈen.dʒɪˈnɪər/",
+    definition: "building the thing that holds.",
+    services: ["billing-system", "engineering"],
+    work: ["isp-net", "zack-production"],
+  },
+  {
+    id: "market",
+    label: "Market",
+    title: "I market it.",
+    word: "market",
+    phonetic: "/ˈmɑː.kɪt/",
+    definition: "getting it in front of the right people.",
+    services: ["marketing"],
+    work: ["africa-client-campaign", "melhem-auto-service", "hadi-tech-store", "meta-tiktok-ad-campaign"],
+  },
+  {
+    id: "fix",
+    label: "Fix",
+    title: "I fix it.",
+    word: "support",
+    phonetic: "/səˈpɔːt/",
+    definition: "keeping it running.",
+    services: ["support"],
+    work: [],
+  },
+  {
+    id: "grow",
+    label: "Grow",
+    title: "I grow it.",
+    word: "grow",
+    phonetic: "/ɡrəʊ/",
+    definition: "turning an audience into a community.",
+    services: ["growth"],
+    work: ["reach-milestone", "monday-ritual"],
+  },
+];
 
 /* ───────────────────────── ISP.NET numbers (from the dashboard, USD) ───────────────────────── */
 
