@@ -10,7 +10,7 @@ import PageShell from "@/components/PageShell";
 import Zoomable from "@/components/Zoomable";
 import { Ph, T, textLink } from "@/components/ui";
 
-const p = engineeringProjects[0];
+const p = engineeringProjects.find((e) => e.slug === "governor")!;
 const h2 = "font-display text-2xl font-bold text-navy sm:text-3xl";
 
 export const metadata: Metadata = {
@@ -169,10 +169,10 @@ export default function GovernorPage() {
         <h2 className={h2}>Links</h2>
         <ul className="mt-4 flex flex-wrap gap-x-6">
           <li>
-            <a href={p.github} className={textLink}>GitHub&nbsp;→</a>
+            <a href={p.github!} className={textLink}>GitHub&nbsp;→</a>
           </li>
           <li>
-            <a href={`${p.github}/actions/workflows/ci.yml`} className={textLink}>CI status&nbsp;→</a>
+            <a href={`${p.github!}/actions/workflows/ci.yml`} className={textLink}>CI status&nbsp;→</a>
           </li>
           <li><T>{ph("pkg.go.dev link (live after the v0.1.0 release)")}</T></li>
           <li><T>{ph("GitHub releases link (after v0.1.0)")}</T></li>

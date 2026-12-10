@@ -377,3 +377,11 @@ details[open]::details-content {
     transition: none;
   }
 }
+
+/* Brand rule: exactly two fonts, no monospace, not even for inline code. */
+code,
+kbd,
+samp,
+pre {
+  font-family: var(--font-inter), sans-serif;
+}

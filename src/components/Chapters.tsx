@@ -125,10 +125,7 @@ function ServiceRow({ s, t }: { s: Service; t: (typeof tones)[ChapterId] }) {
           </li>
         ))}
       </ul>
-      <div className={`mt-4 flex flex-wrap gap-x-4 gap-y-1 text-[0.95rem] ${t.rowMuted}`}>
-        <T>{s.timeline}</T>
-        <T className="font-semibold">{s.priceFrom}</T>
-      </div>
+      <T as="p" className={`mt-4 text-[0.95rem] ${t.rowMuted}`}>{s.timeline}</T>
       <div className="mt-3 flex flex-wrap gap-x-5">
         <Link href={`/services/${s.slug}`} transitionTypes={["nav-forward"]} className={`group/link press inline-flex min-h-11 items-center gap-1 font-semibold underline-offset-4 hover:underline ${t.link}`}>
           Learn more
@@ -202,10 +199,10 @@ export default function Chapters() {
               <div className="mt-10 flex flex-col gap-3 sm:flex-row sm:items-center">
                 <WhatsAppButton label="Ask me on WhatsApp" navy={c.id === "market"} />
                 <Link
-                  href="/#packages"
+                  href="/#contact"
                   className={`press inline-flex min-h-11 items-center justify-center font-semibold underline-offset-4 hover:underline sm:justify-start sm:px-3 ${t.link}`}
                 >
-                  or see the packages
+                  or send me a message
                 </Link>
               </div>
             </div>

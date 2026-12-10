@@ -5,6 +5,7 @@ import { useEffect } from "react";
 const rules: [RegExp, string, string][] = [
   [/^https:\/\/wa\.me\//, "contact_click", "whatsapp"],
   [/^https:\/\/(ig\.me|instagram\.com)\//, "contact_click", "instagram"],
+  [/^https:\/\/(www\.)?linkedin\.com\//, "contact_click", "linkedin"],
   [/^mailto:/, "contact_click", "email"],
   [/^tel:/, "contact_click", "phone"],
   [/\/resume\.pdf$/, "resume_download", "resume"],

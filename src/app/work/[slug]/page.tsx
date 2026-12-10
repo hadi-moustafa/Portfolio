@@ -12,6 +12,8 @@ import IspNetStudy from "@/components/work/IspNetStudy";
 import MarketingStudy from "@/components/work/MarketingStudy";
 import MelhemAutoStudy from "@/components/work/MelhemAutoStudy";
 import MondayRitualStudy from "@/components/work/MondayRitualStudy";
+import NovemberResultsStudy from "@/components/work/NovemberResultsStudy";
+import PerfumeKingdomStudy from "@/components/work/PerfumeKingdomStudy";
 import ReachMilestoneStudy from "@/components/work/ReachMilestoneStudy";
 import TechStoreStudy from "@/components/work/TechStoreStudy";
 import ZackStudy from "@/components/work/ZackStudy";
@@ -21,6 +23,8 @@ export const dynamicParams = false;
 const studies = caseStudies.filter((c) => !c.placeholder);
 
 const bodies: Record<string, { Body: () => React.ReactNode; cta: string; ctaBody?: string }> = {
+  "perfume-kingdom": { Body: PerfumeKingdomStudy, cta: "Run a perfume shop? I'd love to hear what you'd want from a platform like this." },
+  "november-2026-results": { Body: NovemberResultsStudy, cta: "Want your brand in front of this many people?" },
   "isp-net": { Body: IspNetStudy, cta: "Run a subscription business? Let's replace your Excel sheet." },
   "zack-production": { Body: ZackStudy, cta: "Want a website you can run yourself?" },
   "africa-client-campaign": { Body: AfricaClientStudy, cta: "Want customers messaging your business?" },
@@ -66,7 +70,7 @@ export default async function CaseStudyPage(props: PageProps<"/work/[slug]">) {
           name: p.title,
           description: p.metaDescription,
           url: absoluteUrl(`/work/${p.slug}`),
-          image: absoluteUrl(p.image.src),
+          ...(p.image ? { image: absoluteUrl(p.image.src) } : {}),
           author: { "@id": `${SITE_URL}/#person` },
           inLanguage: "en",
         }}

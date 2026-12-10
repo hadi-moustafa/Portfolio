@@ -51,10 +51,14 @@ export type CaseStudy = {
   name: string;
   title: string;
   description: string;
-  /** 16:9 thumbnail. */
-  image: { src: string; alt: string };
+  /** 16:9 thumbnail (structured data). Optional for work with no screenshots yet. */
+  image?: { src: string; alt: string };
   /** Portrait cover for the swipeable chapter carousels (4:5 frame, cropped from the top). */
-  cover: { src: string; w: number; h: number; alt: string; fit?: "contain" };
+  cover?: { src: string; w: number; h: number; alt: string; fit?: "contain" };
+  /** No screenshots yet: the card shows a branded dictionary-style cover instead. */
+  textCover?: { word: string; phonetic: string; definition: string; tag: string };
+  /** Shown as a small pill on the card, e.g. "In progress". */
+  status?: string;
   /** Max 2, plain language. */
   stats: { value: string; label: string }[];
   /** Max 3, client-friendly (no jargon). */
@@ -70,6 +74,30 @@ export type CaseStudy = {
 };
 
 export const caseStudies: CaseStudy[] = [
+  {
+    slug: "perfume-kingdom",
+    categories: ["systems", "websites"],
+    label: "MY OWN PRODUCT · IN PROGRESS",
+    name: "Perfume Kingdom",
+    title: "Perfume Kingdom: an online platform for perfume shops in Lebanon",
+    description:
+      "My own product: any perfume shop in Lebanon gets its own online store, in English and Arabic, with a Refill Studio where customers build their own perfume and see the price right away.",
+    textCover: {
+      word: "refill",
+      phonetic: "/ˌriːˈfɪl/",
+      definition: "choosing a scent, a bottle size and a strength, and seeing the price right away.",
+      tag: "perfumekingdom.store",
+    },
+    status: "In progress",
+    stats: [
+      { value: "110+", label: "decisions written down before any code" },
+      { value: "Nightly", label: "encrypted backups, restore tested" },
+    ],
+    tags: ["Online stores", "English & Arabic", "Built for phones"],
+    live: "https://perfumekingdom.store",
+    metaDescription:
+      "Perfume Kingdom, my own product in progress: online stores for perfume shops in Lebanon, in English and Arabic, with a Refill Studio. The foundation is live.",
+  },
   {
     slug: "isp-net",
     featured: true,
@@ -224,6 +252,32 @@ export const caseStudies: CaseStudy[] = [
       "Milestone: 192,377 people reached and 248,309 impressions in 15 days, straight from Meta Insights. Social media and ads work by Hadi Moustafa (se.hadi).",
   },
   {
+    slug: "november-2026-results",
+    categories: ["marketing"],
+    label: "MONTHLY RESULTS · META",
+    name: "November 2026 results",
+    title: "November 2026: 1.27 million views in one month",
+    description:
+      "In November 2026 the work I ran on Meta was seen 1,267,986 times by 727,234 accounts: about 1.74 views per account.",
+    image: {
+      src: "/images/november-2026/linkedin.webp",
+      alt: "1.27 million views in one month: 1,267,986 total views, 727,234 Meta accounts reached, 1.74 average views per account",
+    },
+    cover: {
+      src: "/images/november-2026/cover.webp",
+      w: 1080,
+      h: 1350,
+      alt: "November results: 1.27M views in one month. 1,267,986 impressions across 727,234 Meta accounts.",
+    },
+    stats: [
+      { value: "1,267,986", label: "views (impressions)" },
+      { value: "727,234", label: "Meta accounts reached" },
+    ],
+    tags: ["Instagram & Facebook", "Reach", "Monthly results"],
+    metaDescription:
+      "November 2026 results: 1,267,986 views across 727,234 Meta accounts, about 1.74 views per account. Social media and ads work by Hadi Moustafa (se.hadi).",
+  },
+  {
     slug: "monday-ritual",
     categories: ["marketing"],
     label: "CONTENT · INSTAGRAM CAROUSEL",
@@ -245,6 +299,16 @@ export const caseStudies: CaseStudy[] = [
 
 /** Developer-facing projects on /engineering (not part of the client pitch). */
 export const engineeringProjects = [
+  {
+    slug: "perfume-kingdom",
+    name: "Perfume Kingdom",
+    title: "Perfume Kingdom: the foundation of a multi-tenant SaaS",
+    description:
+      "How I built the part nobody sees first: shops that can't see each other's data, 2FA, encrypted backups I've actually restored, a firewall Docker can't bypass, and the bugs that taught me something.",
+    github: null,
+    metaDescription:
+      "Engineering notes on Perfume Kingdom: Postgres row-level security for tenant isolation, 2FA, encrypted off-site backups with restore tests, and real debugging stories.",
+  },
   {
     slug: "governor",
     name: "Governor",
@@ -292,7 +356,7 @@ export const chapters: {
     phonetic: "/ˈen.dʒɪˈnɪər/",
     definition: "building the thing that holds.",
     services: ["billing-system", "engineering"],
-    work: ["isp-net", "zack-production"],
+    work: ["isp-net", "perfume-kingdom", "zack-production"],
   },
   {
     id: "market",
@@ -322,7 +386,7 @@ export const chapters: {
     phonetic: "/ɡrəʊ/",
     definition: "turning an audience into a community.",
     services: ["growth"],
-    work: ["reach-milestone", "monday-ritual"],
+    work: ["november-2026-results", "reach-milestone", "monday-ritual"],
   },
 ];
 
@@ -383,7 +447,6 @@ export type Service = {
   /** What they get (card shows the first 3). */
   includes: string[];
   timeline: string;
-  priceFrom: string;
   intro: string;
   outcomes: string[];
   proof: { href: string; label: string };
@@ -408,7 +471,6 @@ export const services: Service[] = [
       "A full activity log of every payment and change",
     ],
     timeline: "Typical timeline: 6–10 weeks",
-    priceFrom: "From $1,500",
     intro:
       "If your billing lives in Excel, on paper or in a notebook, you're losing money you've already earned. I build a private, login-only system around how your business actually collects: subscribers, collectors, payments and reminders, in one place on your phone.",
     outcomes: [
@@ -430,7 +492,6 @@ export const services: Service[] = [
     forWho: "Small businesses that need a website that brings in customers, and that they can update themselves.",
     includes: ["A fast, mobile-first website", "An admin panel to edit photos, prices and text", "Contact forms and WhatsApp buttons wired up", "Search basics and analytics set up"],
     timeline: "Typical timeline: 2–4 weeks",
-    priceFrom: "From $500",
     intro:
       "Most small-business websites look fine and do nothing. I build sites around one job, getting you customers, with a clear offer, an easy way to contact you and an admin panel so you're never waiting on a developer to change a price.",
     outcomes: [
@@ -451,7 +512,6 @@ export const services: Service[] = [
     forWho: "Businesses that get attention online but not enough messages, calls or sales.",
     includes: ["Instagram, Facebook and TikTok ads", "Audience and offer planning", "Tracking so you know what each result cost"],
     timeline: "First ads live within a week",
-    priceFrom: "From $150 per month, plus your ad budget",
     intro:
       "A campaign is only as good as what it's measured against. I set a plain objective, run the ads, and report exactly what each result cost, including what didn't work.",
     outcomes: [
@@ -472,7 +532,6 @@ export const services: Service[] = [
     forWho: "Businesses with a website or system already running that need someone reliable to keep it that way.",
     includes: ["Updates, fixes and backups", "Training for your team", "A real person to message when something breaks"],
     timeline: "Monthly, with a reply within 24 hours",
-    priceFrom: "From $50 per month",
     intro:
       "Launch is the start, not the finish. I keep what I ship updated, fix what breaks and train the people who use it.",
     outcomes: [
@@ -493,7 +552,6 @@ export const services: Service[] = [
     forWho: "Businesses that post but don't see followers turn into messages or customers.",
     includes: ["Content plan and post templates", "A consistent visual identity", "Comments and DMs handled"],
     timeline: "First content plan within 2 weeks, then monthly",
-    priceFrom: "From $250 per month",
     intro:
       "Followers are a number; customers are the point. I set up a content system you can keep up with: what to post, how it looks and how to answer the people who reply.",
     outcomes: [
@@ -508,45 +566,6 @@ export const services: Service[] = [
 /** Homepage order: most common problem first. */
 export const servicesByProblem: ServiceSlug[] = ["billing-system", "engineering", "marketing", "growth", "support"];
 
-/** Three tiers: affordable, mid-range, and custom (no price). Hadi can edit these freely. */
-export const packages: { name: string; price: string; summary: string; includes: string[] }[] = [
-  {
-    name: "Starter",
-    price: "$650",
-    summary: "For a small business getting online properly for the first time.",
-    includes: [
-      "A website you can update yourself (up to 3 pages)",
-      "WhatsApp button and contact form wired up",
-      "Instagram profile tidied up: bio, highlights and link",
-      "1 month of ads management (ad budget not included)",
-      "1 month of support after launch",
-    ],
-  },
-  {
-    name: "Growth",
-    price: "$1,100",
-    summary: "For a business ready to bring in customers every month.",
-    includes: [
-      "A website with an admin panel (up to 6 pages)",
-      "2 months of ads management (ad budget not included)",
-      "1 month of social media: content plan, post templates and a consistent look",
-      "Analytics set up, with a results report straight from Ads Manager",
-      "3 months of support after launch",
-    ],
-  },
-  {
-    name: "Custom",
-    price: "Priced per project",
-    summary: "For a business that needs a system built around how it works.",
-    includes: [
-      "A billing & collections system, or another system built for your business",
-      "Website, ads and social media together",
-      "Ongoing monthly support",
-      "A fixed price and milestones in writing, after a free 20-minute call",
-    ],
-  },
-];
-export const paymentTerms = "Clients in Lebanon pay by Whish Money. Clients abroad: ask me for payment options.";
 export const ownership = "You own the code and accounts.";
 
 export const processSteps = [

@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { faqs, ownership, services } from "@/lib/content";
-import { txt } from "@/lib/placeholder";
 import { absoluteUrl, SITE_URL } from "@/lib/site";
 import PageShell from "@/components/PageShell";
 import CtaBox from "@/components/CtaBox";
@@ -39,12 +38,10 @@ export default async function ServicePage(props: PageProps<"/services/[slug]">) 
   if (!s) notFound();
 
   const others = services.filter((o) => o.slug !== s.slug);
-  const price = txt(s.priceFrom);
-  const priceNumber = price?.match(/\$([\d,]+)/)?.[1]?.replace(/,/g, "");
   const faqItems = faqs.filter((f) => /long|pay|own/i.test(f.q));
 
   return (
-    <PageShell crumbs={[{ name: "Services", path: "/#services" }, { name: s.title, path: `/services/${s.slug}` }]}>
+    <PageShell crumbs={[{ name: "Services", path: "/#work" }, { name: s.title, path: `/services/${s.slug}` }]}>
       <JsonLd
         data={{
           "@context": "https://schema.org",
@@ -55,9 +52,6 @@ export default async function ServicePage(props: PageProps<"/services/[slug]">) 
           serviceType: s.title,
           areaServed: { "@type": "Country", name: "Lebanon" },
           provider: { "@id": `${SITE_URL}/#business` },
-          ...(priceNumber && !price?.includes("PLACEHOLDER")
-            ? { offers: { "@type": "Offer", priceCurrency: "USD", price: priceNumber, description: price } }
-            : {}),
         }}
       />
       <ServiceIcon slug={s.slug} className="mb-5 h-11 w-11 text-teal-ink" />
@@ -110,7 +104,6 @@ export default async function ServicePage(props: PageProps<"/services/[slug]">) 
         </p>
         <div className="mt-4 grid gap-1">
           <T as="p">{s.timeline}</T>
-          <T as="p" className="font-semibold text-navy">{s.priceFrom}</T>
         </div>
         <div className="mt-6 divide-y divide-line border-y border-line">
           {faqItems.map((f) => (

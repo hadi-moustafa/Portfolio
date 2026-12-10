@@ -104,6 +104,9 @@ export default function AboutPage() {
           <a href="/resume.pdf" className={textLink} data-track="resume">
             Download résumé (PDF)
           </a>
+          <a href={contact.linkedin} className={textLink}>
+            LinkedIn ↗
+          </a>
           <Link href="/engineering" transitionTypes={["nav-forward"]} className={textLink}>
             Engineering notes →
           </Link>

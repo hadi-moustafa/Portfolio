@@ -5,18 +5,9 @@ import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import { arNavLinks, contact, navLinks, pillarLinks } from "@/lib/links";
 import { btnPrimary, btnPrimaryCompact } from "@/lib/styles";
+import { InstagramIcon, LinkedInIcon } from "./SocialIcons";
 import WhatsAppIcon from "./WhatsAppIcon";
 import Wordmark from "./Wordmark";
-
-function InstagramIcon({ className = "h-5 w-5" }: { className?: string }) {
-  return (
-    <svg viewBox="0 0 24 24" className={className} fill="none" stroke="currentColor" strokeWidth="1.75" aria-hidden="true">
-      <rect x="3" y="3" width="18" height="18" rx="5" />
-      <circle cx="12" cy="12" r="4" />
-      <circle cx="17.5" cy="6.5" r="0.8" fill="currentColor" />
-    </svg>
-  );
-}
 
 /**
  * Persistent top nav on every page.
@@ -129,6 +120,13 @@ export default function SiteNav() {
             >
               <InstagramIcon />
             </a>
+            <a
+              href={contact.linkedin}
+              aria-label="LinkedIn: Hadi Moustafa"
+              className="press flex h-11 w-11 items-center justify-center rounded-lg text-navy hover:bg-navy/5 hover:text-teal-ink"
+            >
+              <LinkedInIcon />
+            </a>
             <Link href={lang.href} hrefLang={lang.hrefLang} className="press inline-flex min-h-11 items-center rounded-lg px-3 text-navy hover:bg-navy/5 hover:text-teal-ink">
               {lang.label}
             </Link>
@@ -225,7 +223,7 @@ export default function SiteNav() {
               <ul className="mt-6 grid grid-cols-2 gap-x-4">
                 {[
                   { href: "/about", label: "About me" },
-                  { href: "/#packages", label: "Packages" },
+                  { href: "/#process", label: "How it works" },
                   { href: "/#contact", label: "Contact" },
                   { href: "/engineering", label: "Engineering" },
                 ].map((l, i) => (
@@ -245,10 +243,15 @@ export default function SiteNav() {
               {ar ? "تواصل عبر واتساب" : "Chat on WhatsApp"}
             </a>
             <div className="mt-4 flex items-center justify-between">
-              <a href={contact.instagram} className="press inline-flex min-h-11 items-center gap-2 text-[0.95rem] text-offwhite/85">
-                <InstagramIcon />
-                {contact.instagramHandle}
-              </a>
+              <div className="flex items-center gap-1">
+                <a href={contact.instagram} className="press inline-flex min-h-11 items-center gap-2 pr-2 text-[0.95rem] text-offwhite/85">
+                  <InstagramIcon />
+                  {contact.instagramHandle}
+                </a>
+                <a href={contact.linkedin} aria-label="LinkedIn: Hadi Moustafa" className="press flex h-11 w-11 items-center justify-center text-offwhite/85">
+                  <LinkedInIcon />
+                </a>
+              </div>
               <Link href={lang.href} hrefLang={lang.hrefLang} onClick={close} className="press inline-flex min-h-11 items-center px-2 text-[0.95rem] text-offwhite/85">
                 {lang.label}
               </Link>

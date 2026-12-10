@@ -5,7 +5,7 @@ import CtaBox from "@/components/CtaBox";
 import PageShell from "@/components/PageShell";
 import { Ph, T, textLink } from "@/components/ui";
 
-const p = engineeringProjects[1];
+const p = engineeringProjects.find((e) => e.slug === "m2c")!;
 const h2 = "font-display text-2xl font-bold text-navy sm:text-3xl";
 
 export const metadata: Metadata = {
@@ -23,7 +23,7 @@ export default function M2CPage() {
         My university graduation project: a platform for a municipality&apos;s resident records, requests and internal workflows. It&apos;s an
         academic project, not a system in production, so there are no business results to report.
       </p>
-      <a href={p.github} className={`${textLink} mt-3`}>
+      <a href={p.github!} className={`${textLink} mt-3`}>
         Source on GitHub&nbsp;→
       </a>
 

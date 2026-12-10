@@ -12,6 +12,7 @@
 
 ## Case studies
 
+- [Perfume Kingdom](https://hadimoustafa.dev/work/perfume-kingdom): Hadi's own product, in progress: online stores for perfume shops in Lebanon, English and Arabic, with a Refill Studio; foundation live at https://perfumekingdom.store
 - [ISP.NET](https://hadimoustafa.dev/work/isp-net): billing and collections system for a local internet provider; 236 active subscribers, 71% of a month's billing settled, one-tap Arabic WhatsApp reminders, offline collector view
 - [Zack Production](https://hadimoustafa.dev/work/zack-production): website + admin panel for a Beirut photography and film studio, built in about three weeks
 - [A client in Africa: 821 customer conversations for $66.31](https://hadimoustafa.dev/work/africa-client-campaign): two ad campaigns for a business in Africa, objective messages; campaign A 614 conversations at $0.06 ($36.88), campaign B 207 at $0.14 ($29.43), about $0.08 on average
@@ -19,17 +20,19 @@
 - [Tech store: 98 Instagram profile visits for $6.83](https://hadimoustafa.dev/work/hadi-tech-store): Meta campaign for a technology store, objective Instagram profile visits; 9,659 people reached, 10,241 impressions, about $0.07 per visit
 - [Test campaign: what $68 of ads buys](https://hadimoustafa.dev/work/meta-tiktok-ad-campaign): Meta + TikTok test for a fashion brand in Africa; 218 profile visits at $0.13, 6,092 engagements at about $0.01, 88,701 impressions
 - [Milestone: 192,377 people reached in 15 days](https://hadimoustafa.dev/work/reach-milestone): 192,377 accounts reached and 248,309 impressions on Meta over 15 days, from Meta Insights
+- [November 2026: 1.27 million views in one month](https://hadimoustafa.dev/work/november-2026-results): 1,267,986 impressions across 727,234 Meta accounts, about 1.74 views per account
 - [Monday ritual: I plan my week in 5 minutes](https://hadimoustafa.dev/work/monday-ritual): Instagram carousel on weekly planning with Claude, with a comment-to-DM offer for the planning prompt
 
 ## Engineering notes
 
 - [Engineering notes](https://hadimoustafa.dev/engineering)
+- [Perfume Kingdom engineering notes](https://hadimoustafa.dev/engineering/perfume-kingdom): multi-tenant SaaS foundation: Postgres forced row-level security, 2FA, encrypted backups with CI restore tests, firewall, debugging stories
 - [Governor](https://hadimoustafa.dev/engineering/governor): open-source Go LLM gateway with atomic spend caps and mid-stream cutoff
 - [M2C](https://hadimoustafa.dev/engineering/m2c): municipality management platform (university graduation project)
 
 ## Pages
 
-- [Home](https://hadimoustafa.dev/): the tagline "I build it. I market it. I fix it. I grow it." as four chapters (build, market, fix, grow), each with its services and case studies; packages, process, FAQ and contact form
+- [Home](https://hadimoustafa.dev/): the tagline "I build it. I market it. I fix it. I grow it." as four chapters (build, market, fix, grow), each with its services and case studies; process, FAQ and contact form
 - [About](https://hadimoustafa.dev/about): who Hadi is, background, timeline and résumé
 - [Privacy policy](https://hadimoustafa.dev/privacy)
 

@@ -4,7 +4,6 @@ import Chapters from "@/components/Chapters";
 import Contact from "@/components/Contact";
 import FAQ from "@/components/FAQ";
 import Hero from "@/components/Hero";
-import Packages from "@/components/Packages";
 import PageTransition from "@/components/PageTransition";
 import Problems from "@/components/Problems";
 import Process from "@/components/Process";
@@ -27,7 +26,6 @@ export default function Home() {
           <Problems />
           <Chapters />
           <Testimonials />
-          <Packages />
           <Process />
           <AboutTeaser />
           <FAQ />
