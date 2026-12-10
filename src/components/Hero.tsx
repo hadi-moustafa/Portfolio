@@ -84,7 +84,9 @@ export default function Hero() {
             <p className="mt-6 max-w-xl text-lg text-charcoal sm:text-xl">{positioning.subheadline}</p>
 
             <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
-              <WhatsAppButton />
+              <div className="hidden sm:contents">
+                <WhatsAppButton />
+              </div>
               <a href="#work" className={btnSecondary}>
                 {positioning.secondaryCta}
               </a>

@@ -43,7 +43,9 @@ export default function ArabicHome() {
                 </h1>
                 <p className="mt-5 max-w-xl text-lg leading-relaxed sm:text-xl">{arHero.sub}</p>
                 <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
-                  <WhatsAppButton label={arHero.primary} />
+                  <div className="hidden sm:contents">
+                    <WhatsAppButton label={arHero.primary} />
+                  </div>
                   <Link href="/#work" hrefLang="en" className={btnSecondary}>
                     {arHero.secondary}
                   </Link>

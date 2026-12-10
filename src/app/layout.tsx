@@ -3,7 +3,6 @@ import { Inter, Poppins } from "next/font/google";
 import "./globals.css";
 import Analytics from "@/components/Analytics";
 import JsonLd from "@/components/JsonLd";
-import MobileCTA from "@/components/MobileCTA";
 import SiteNav from "@/components/SiteNav";
 import { SITE_DESCRIPTION, SITE_NAME, SITE_TAGLINE, SITE_URL, siteJsonLd } from "@/lib/site";
 
@@ -71,7 +70,6 @@ export default function RootLayout({
         </a>
         <SiteNav />
         {children}
-        <MobileCTA />
         <JsonLd data={siteJsonLd()} />
         <Analytics />
       </body>

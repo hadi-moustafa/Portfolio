@@ -7,7 +7,7 @@ const link = "press inline-flex min-h-11 items-center text-offwhite/85 hover:tex
 /** Site-wide footer (navy band). */
 export default function SiteFooter() {
   return (
-    <footer className="on-dark dot-grid-dark bg-navy pb-32 text-offwhite sm:pb-10" dir="ltr" lang="en">
+    <footer className="on-dark dot-grid-dark bg-navy pb-10 text-offwhite" dir="ltr" lang="en">
       <div className="mx-auto max-w-6xl px-4 pt-14 sm:px-6">
         <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
           <div>
