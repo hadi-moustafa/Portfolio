@@ -345,6 +345,8 @@ export const chapters: {
   word: string;
   phonetic: string;
   definition: string;
+  /** 2–3 casual lines under the chapter heading. */
+  intro: string;
   services: ServiceSlug[];
   work: string[];
 }[] = [
@@ -355,6 +357,8 @@ export const chapters: {
     word: "engineer",
     phonetic: "/ˈen.dʒɪˈnɪər/",
     definition: "building the thing that holds.",
+    intro:
+      "If your business runs on Excel, paper or “I'll remember”, I'll build you the system instead. Billing, collections, websites you can edit yourself. Built to hold, not just to demo.",
     services: ["billing-system", "engineering"],
     work: ["isp-net", "perfume-kingdom", "zack-production"],
   },
@@ -365,6 +369,8 @@ export const chapters: {
     word: "market",
     phonetic: "/ˈmɑː.kɪt/",
     definition: "getting it in front of the right people.",
+    intro:
+      "Posting into the void is exhausting. I run ads with one clear goal, tell you exactly what each result cost, and show you the stuff that didn't work too.",
     services: ["marketing"],
     work: ["africa-client-campaign", "melhem-auto-service", "hadi-tech-store", "meta-tiktok-ad-campaign"],
   },
@@ -375,6 +381,7 @@ export const chapters: {
     word: "support",
     phonetic: "/səˈpɔːt/",
     definition: "keeping it running.",
+    intro: "Something broke at 11pm? Message me. I keep what I build updated, backed up and running, and I actually reply.",
     services: ["support"],
     work: [],
   },
@@ -385,6 +392,8 @@ export const chapters: {
     word: "grow",
     phonetic: "/ɡrəʊ/",
     definition: "turning an audience into a community.",
+    intro:
+      "Followers are a number; customers are the point. I'll set up a content rhythm you can keep up with, and answer the people who reply.",
     services: ["growth"],
     work: ["november-2026-results", "reach-milestone", "monday-ritual"],
   },

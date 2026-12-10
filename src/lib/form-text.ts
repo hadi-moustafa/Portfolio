@@ -8,10 +8,6 @@ export type FormText = {
   needs: string[];
   message: string;
   messagePlaceholder: string;
-  budget: string;
-  budgetOptional: string;
-  budgetPlaceholder: string;
-  budgets: string[];
   submit: string;
   sending: string;
   microcopy: string;
@@ -41,10 +37,6 @@ export const formTextEn: FormText = {
   ],
   message: "Tell me about your business",
   messagePlaceholder: "What's going wrong, and what would “fixed” look like?",
-  budget: "Budget",
-  budgetOptional: "(optional)",
-  budgetPlaceholder: "Prefer not to say",
-  budgets: ["Under $500", "$500–$1,500", "$1,500–$5,000", "$5,000+", "Not sure"],
   submit: "Send message",
   sending: "Sending…",
   microcopy: "No spam. I reply personally within 24 hours.",

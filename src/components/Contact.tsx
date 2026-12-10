@@ -11,10 +11,10 @@ export default function Contact() {
         <SectionHeading
           id="contact"
           eyebrow="Contact"
-          title="Tell me what's slowing your business down"
+          title="So, what's slowing your business down?"
           intro={
             <>
-              The fastest way is WhatsApp. Or use the form, and{" "}
+              WhatsApp is fastest (it&apos;s literally my phone). Prefer a form? Fill this in and{" "}
               <strong className="text-navy">I&apos;ll reply within {responseTime}.</strong>
             </>
           }

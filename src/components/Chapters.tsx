@@ -160,6 +160,7 @@ export default function Chapters() {
                     <h2 id={`${c.id}-title`} className={`font-display text-[2.75rem] leading-[1.02] font-bold tracking-tight sm:text-6xl lg:text-7xl ${t.title}`}>
                       <Title text={c.title} accent={t.mark ?? t.accent} />
                     </h2>
+                    <p className={`mt-5 max-w-xl text-lg ${t.body}`}>{c.intro}</p>
                   </Reveal>
                   <div className={`mt-8 grid gap-4 ${rows.length > 1 ? "md:grid-cols-2" : ""}`}>
                     {rows.map((s, i) => (

@@ -136,19 +136,6 @@ export default function ContactForm({ t = formTextEn, thankYouPath = "/thank-you
         <textarea name="message" required rows={5} placeholder={t.messagePlaceholder} className={field} {...aria("message")} />
         {err("message")}
       </label>
-      <label className={label}>
-        <span>
-          {t.budget} <span className="font-normal text-charcoal">{t.budgetOptional}</span>
-        </span>
-        <select name="budget" defaultValue="" className={field}>
-          <option value="">{t.budgetPlaceholder}</option>
-          {t.budgets.map((b) => (
-            <option key={b} value={b}>
-              {b}
-            </option>
-          ))}
-        </select>
-      </label>
       <input type="hidden" name="_subject" value="New project inquiry — hadimoustafa.dev" />
       {/* honeypot for bots */}
       <input type="text" name="_gotcha" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden="true" />

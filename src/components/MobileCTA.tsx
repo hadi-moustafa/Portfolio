@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
-import { contact, responseTime } from "@/lib/links";
+import { contact } from "@/lib/links";
 import { btnPrimary } from "@/lib/styles";
 import WhatsAppIcon from "./WhatsAppIcon";
 
@@ -34,7 +34,7 @@ export default function MobileCTA() {
         {ar ? "تواصل عبر واتساب" : "Chat on WhatsApp"}
       </a>
       <p className="mt-1.5 text-center text-sm text-charcoal">
-        {ar ? "أرد خلال 24 ساعة" : `I reply within ${responseTime}`}
+        {ar ? "أرد خلال 24 ساعة" : "Usually faster than 24h, always within it"}
       </p>
     </div>
   );

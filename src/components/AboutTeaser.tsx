@@ -24,8 +24,8 @@ export default function AboutTeaser() {
         <Reveal delay={0.06}>
           <SectionHeading id="about" eyebrow="About" title="One person, start to finish" />
           <p className="mt-4 max-w-2xl text-[1.05rem] leading-relaxed">
-            I&apos;m Hadi, a software engineer and digital marketer in Lebanon. One person builds your system, keeps it
-            running and helps the right customers find it, with no account managers and no handoffs.
+            I&apos;m Hadi. I write the code, run the ads and answer the WhatsApp, so there&apos;s no account manager between us
+            and nothing lost in a handoff. If I build it, I&apos;m the one who fixes it.
           </p>
           <Link href="/about" transitionTypes={["nav-forward"]} className={`${textLink} mt-2`}>
             More about me

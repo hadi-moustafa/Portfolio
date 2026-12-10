@@ -13,7 +13,7 @@ export default function Problems() {
   return (
     <Section id="problems">
       <Reveal>
-        <SectionHeading id="problems" eyebrow="Problems I solve" title="Sound familiar?" />
+        <SectionHeading id="problems" eyebrow="Problems I solve" title="Be honest. Does this sound like you?" />
       </Reveal>
       <div className="mt-10 grid gap-5 md:grid-cols-3">
         {problems.map((p, i) => (

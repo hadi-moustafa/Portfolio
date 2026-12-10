@@ -17,7 +17,7 @@ export default function NotFound() {
       <main id="main" className="mx-auto w-full max-w-3xl flex-1 px-4 py-16 sm:px-6 lg:py-24">
         <p className="eyebrow mb-4">error 404 · route not found</p>
         <h1 className="font-display text-5xl font-bold tracking-tight text-navy sm:text-6xl">
-          This page doesn&apos;t exist<span className="text-teal">/</span>
+          I built a lot of things. This page isn&apos;t one of them<span className="slash text-teal">/</span>
         </h1>
         <p className="mt-5 text-lg">
           The page you asked for isn&apos;t on <Wordmark /> — it may have moved, or the link may

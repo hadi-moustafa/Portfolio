@@ -33,8 +33,7 @@ export default function PrivacyPage() {
           <ul className="list-disc pl-5 space-y-2">
             <li>
               <strong className="text-navy">Contact form.</strong> If you send an inquiry, I receive
-              your name, the WhatsApp number or email address you give, what you need, your message and,
-              if you choose to share it, a budget range. The form is processed by{" "}
+              your name, the WhatsApp number or email address you give, what you need and your message. The form is processed by{" "}
               <a href="https://formspree.io/legal/privacy-policy" rel="noopener">
                 Formspree
               </a>

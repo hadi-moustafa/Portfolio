@@ -18,10 +18,10 @@ export const positioning = {
 
   headline: "Websites and systems that bring you customers, built, run and marketed by one person.",
   subheadline:
-    "For local internet providers, subscription businesses and small businesses in Lebanon: billing systems that get you paid on time, and websites and ads that turn attention into customers.",
+    "I'm Hadi. I build billing systems that get local ISPs and subscription businesses paid on time, and websites and ads that turn attention into actual customers. One person, start to finish, here in Lebanon.",
 
   primaryCta: "Chat on WhatsApp",
-  secondaryCta: "See my work",
+  secondaryCta: "Show me the proof",
   trustRow: ["Free 20-minute call", "Fixed price in writing", "Reply within 24 hours"],
 
   /** Hero availability badge. Leave `taking` as a placeholder to show plain "Available for projects". */

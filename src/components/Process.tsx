@@ -6,7 +6,7 @@ export default function Process() {
   return (
     <Section id="process">
       <Reveal>
-        <SectionHeading id="process" eyebrow="How it works" title="From a free call to a working system" />
+        <SectionHeading id="process" eyebrow="How it works" title="Here's how working with me goes" />
       </Reveal>
       <ol className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {processSteps.map((s, i) => (
